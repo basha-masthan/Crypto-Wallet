@@ -1,0 +1,62 @@
+<div class="container">
+  <div class="card">
+    <header>
+      <h1>Multi-Chain Wallet</h1>
+      <p>Securely generated on-the-fly</p>
+    </header>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Generating keys...</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+      <p>{{ error }}</p>
+      <button (click)="generate()">Retry</button>
+    </div>
+
+    <div *ngIf="walletData" class="wallet-content">
+      
+      <div class="section mnemonic-section">
+        <label>Mnemonic Phrase <span class="badge">BIP-39</span></label>
+        <div class="mnemonic-box" (click)="copyToClipboard(walletData.mnemonic)" title="Click to Copy">
+          {{ walletData.mnemonic }}
+        </div>
+        <p class="hint">Keep this phrase secret!</p>
+      </div>
+
+      <div class="section addresses-section">
+        <label>Generated Addresses</label>
+        
+        <div class="address-row" (click)="copyToClipboard(walletData.addresses.btc_testnet)">
+          <div class="chain-info">
+            <span class="chain-icon btc">₿</span>
+            <div class="chain-name">Bitcoin <span>Testnet</span></div>
+          </div>
+          <div class="address-value">{{ walletData.addresses.btc_testnet }}</div>
+        </div>
+
+        <div class="address-row" (click)="copyToClipboard(walletData.addresses.eth_sepolia)">
+          <div class="chain-info">
+            <span class="chain-icon eth">Ξ</span>
+            <div class="chain-name">Ethereum <span>Sepolia</span></div>
+          </div>
+          <div class="address-value">{{ walletData.addresses.eth_sepolia }}</div>
+        </div>
+
+        <div class="address-row" (click)="copyToClipboard(walletData.addresses.tron_nile)">
+          <div class="chain-info">
+            <span class="chain-icon trx">♦</span>
+            <div class="chain-name">TRON <span>Nile</span></div>
+          </div>
+          <div class="address-value">{{ walletData.addresses.tron_nile }}</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-generate" (click)="generate()">Generate New Wallet</button>
+      </div>
+      
+    </div>
+  </div>
+</div>
